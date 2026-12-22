@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NAQSH — Micro-Typography Studio</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+
+  <header>
+    <h1>NAQSH</h1>
+    <div class="tagline">Not a filter. A translation. <span>— Ayush’s lens in living type.</span></div>
+    <p class="guide">Upload any photo or short video clip to convert it into dense, full-RGB or B&amp;W micro-typography.</p>
+  </header>
+
+  <section class="panel">
+    <div class="toolbar">
+      <div class="file-group">
+        <input type="file" id="fileInput" accept="image/*,video/*" class="hidden" />
+        <label for="fileInput" class="upload-btn">Upload Photo / Video</label>
+        <div class="file-meta">
+          <span id="fileName">No file selected</span>
+          <span id="statusText"></span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="replayBtn" class="btn-secondary hidden" type="button">Replay</button>
+        <button id="playPauseBtn" class="btn-secondary hidden" type="button">Pause</button>
+        <button id="recordBtn" class="btn-danger hidden" type="button">Record .webm</button>
+        <button id="exportPngBtn" class="btn-primary" type="button" disabled>Download PNG</button>
+        <button id="exportTxtBtn" class="btn-secondary" type="button" disabled>Download TXT</button>
+        <button id="resetBtn" class="btn-ghost" type="button">Reset</button>
+      </div>
+    </div>
+
+    <div class="controls-grid">
+      <div class="control">
+        <div class="control-header">
+          <label for="colsSlider">Density (Columns)</label>
+          <span id="colsVal" class="control-val">200</span>
+        </div>
+        <input type="range" id="colsSlider" min="60" max="360" step="10" value="200" />
+      </div>
+
+      <div class="control">
+        <div class="control-header">
+          <label for="fontSlider">Font Size (px)</label>
+          <span id="fontVal" class="control-val">8</span>
+        </div>
+        <input type="range" id="fontSlider" min="4" max="14" step="1" value="8" />
+      </div>
+
+      <div class="control">
+        <div class="control-header">
+          <label for="contrastSlider">Contrast</label>
+          <span id="contrastVal" class="control-val">1.15</span>
+        </div>
+        <input type="range" id="contrastSlider" min="0.5" max="2.0" step="0.05" value="1.15" />
+      </div>
+
+      <div class="control">
+        <div class="control-header">
+          <label for="satSlider">Color Saturation</label>
+          <span id="satVal" class="control-val">1.15</span>
+        </div>
+        <input type="range" id="satSlider" min="0.0" max="2.0" step="0.05" value="1.15" />
+      </div>
+
+      <div class="control">
+        <div class="control-header">
+          <label for="rampSelect">Character Set</label>
+        </div>
+        <select id="rampSelect">
+          <option value="natural">Natural Photorealistic (64-char)</option>
+          <option value="micro" selected>Fine Micro-Text (Portraits)</option>
+          <option value="dense">Dense Symbols</option>
+          <option value="classic">Classic Typography</option>
+          <option value="code">Code &amp; Brackets</option>
+          <option value="hex">Hex / Numbers</option>
+          <option value="blocks">Smooth Shade Blocks</option>
+        </select>
+      </div>
+
+      <div class="control">
+        <div class="control-header">
+          <label for="colorModeSelect">Color Mode</label>
+        </div>
+        <select id="colorModeSelect">
+          <option value="rgb">Full RGB Color</option>
+          <option value="bw">Black &amp; White (Grayscale)</option>
+          <option value="white">Pure White on Black</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <section id="stage" class="stage">
+    <div id="emptyState" class="empty-state">
+      <p>Drop a photo or short video clip here, or click to browse</p>
+      <span>Supports JPG, PNG, WEBP, MP4, WEBM</span>
+    </div>
+    <canvas id="studioCanvas" class="hidden"></canvas>
+  </section>
+
+  <video id="sourceVideo" class="hidden" muted loop playsinline></video>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
